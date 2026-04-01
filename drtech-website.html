@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DR TECH — Froid Industriel, Climatisation & Traitement d'Air</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ══ RESET ══ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --blue:#0077b6;--lb:#00b4d8;--dark:#0d1b2a;
+  --white:#fff;--off:#f0f4f8;--gray:#6b7280;--border:#e2e8f0;
+  --green:#22c55e;--gold:#f59e0b;
+}
+body{font-family:'Cairo',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden;}
+body.rtl{direction:rtl;}body.ltr{direction:ltr;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:'Cairo',sans-serif;}
+
+/* ══ PAGE SYSTEM ══ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;background:var(--white);border-bottom:1px solid var(--border);box-shadow:0 1px 10px rgba(0,0,0,0.06);display:flex;align-items:center;padding:0 5%;gap:2rem;}
+.logo{font-family:'Poppins',sans-serif;font-weight:900;font-size:1.45rem;color:var(--blue);letter-spacing:2px;cursor:pointer;white-space:nowrap;}
+.logo span{color:var(--dark);}
+.nav-links{display:flex;gap:1.5rem;list-style:none;flex:1;}
+.nav-links a{font-size:0.88rem;font-weight:600;color:var(--gray);cursor:pointer;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--blue);}
+.nav-right{display:flex;align-items:center;gap:0.8rem;margin-left:auto;}
+.lang-sw{display:flex;gap:2px;background:var(--off);padding:3px;border-radius:50px;}
+.lb{padding:3px 10px;border:none;border-radius:50px;background:transparent;font-family:'Cairo',sans-serif;font-size:0.76rem;font-weight:700;cursor:pointer;color:var(--gray);transition:all .2s;}
+.lb.active{background:var(--blue);color:#fff;}
+.nav-cta{background:var(--blue);color:#fff;border:none;padding:8px 18px;border-radius:50px;font-size:0.85rem;font-weight:700;transition:background .2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--lb);}
+.burger{display:none;flex-direction:column;gap:5px;padding:4px;background:none;border:none;}
+.burger span{width:22px;height:2px;background:var(--dark);border-radius:2px;}
+.mob{display:none;position:fixed;top:66px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:1rem 5%;flex-direction:column;gap:.7rem;z-index:199;}
+.mob.open{display:flex;}
+.mob a{font-size:.95rem;font-weight:600;color:var(--dark);padding:.4rem 0;border-bottom:1px solid var(--border);cursor:pointer;}
+
+/* ══ BUTTONS ══ */
+.btn-bl{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue);color:#fff;border:none;padding:.8rem 1.8rem;border-radius:50px;font-size:.92rem;font-weight:700;transition:background .2s,transform .2s;}
+.btn-bl:hover{background:var(--lb);transform:translateY(-2px);}
+.btn-wh{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--blue);border:none;padding:.8rem 1.8rem;border-radius:50px;font-size:.92rem;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.14);transition:transform .2s;}
+.btn-wh:hover{transform:translateY(-2px);}
+.btn-wa{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;border:none;padding:.8rem 1.8rem;border-radius:50px;font-size:.92rem;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s;}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.35);}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);padding:.75rem 1.8rem;border-radius:50px;font-size:.92rem;font-weight:700;transition:all .2s;}
+.btn-out:hover{background:rgba(255,255,255,.1);border-color:#fff;}
+
+/* ══ SECTIONS ══ */
+.sec{padding:5rem 5%;}
+.sec-alt{background:var(--off);}
+.wrap{max-width:1200px;margin:0 auto;}
+.sh{margin-bottom:2.8rem;}
+.slbl{display:inline-flex;align-items:center;gap:.5rem;color:var(--blue);font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem;}
+.slbl::before{content:'';width:18px;height:2px;background:var(--blue);}
+.stitle{font-family:'Poppins',sans-serif;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;color:var(--dark);line-height:1.15;}
+.stitle span{color:var(--blue);}
+.ssub{margin-top:.6rem;color:var(--gray);font-size:.92rem;line-height:1.8;max-width:580px;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s;}
+.reveal.v{opacity:1;transform:translateY(0);}
+
+/* ══ HERO ══ */
+.hero{min-height:100vh;background:linear-gradient(135deg,#0a1828 0%,#023e8a 55%,#0077b6 100%);display:flex;align-items:center;padding:80px 5% 4rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-8%;top:-5%;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.035);pointer-events:none;}
+.hero::after{content:'';position:absolute;left:10%;bottom:-10%;width:300px;height:300px;border-radius:50%;background:rgba(0,180,216,.07);pointer-events:none;}
+.hero-in{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:1;}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:.35rem .9rem;border-radius:50px;font-size:.78rem;color:rgba(255,255,255,.85);margin-bottom:1.3rem;}
+.bdot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;flex-shrink:0;animation:bp 1.5s infinite;}
+@keyframes bp{0%,100%{box-shadow:0 0 6px #22c55e;}50%{box-shadow:0 0 18px #22c55e;}}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;color:#fff;line-height:1.08;margin-bottom:1rem;}
+.hero h1 em{font-style:normal;color:#48cae4;}
+.hero-sub{font-size:.98rem;color:rgba(255,255,255,.72);line-height:1.82;margin-bottom:2rem;max-width:460px;}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;}
+.hcard{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:1.8rem;display:flex;flex-direction:column;gap:1.4rem;}
+.mrow{display:flex;justify-content:space-between;align-items:center;}
+.met{text-align:center;flex:1;}
+.mn{font-family:'Poppins',sans-serif;font-size:2rem;font-weight:900;color:#fff;line-height:1;}
+.ml{font-size:.7rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;margin-top:.2rem;}
+.mdiv{width:1px;background:rgba(255,255,255,.15);height:40px;}
+.htags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.htag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);padding:.25rem .7rem;border-radius:50px;font-size:.75rem;color:rgba(255,255,255,.78);}
+
+/* ══ DOMAINS ══ */
+.dom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:2.5rem;}
+.dcard{border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .35s,box-shadow .35s;border:1px solid var(--border);background:#fff;}
+.dcard:hover{transform:translateY(-8px);box-shadow:0 24px 55px rgba(0,119,182,.14);}
+.dtop{height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;position:relative;overflow:hidden;}
+.dtop-bg{position:absolute;inset:0;}
+.d-froid .dtop-bg{background:linear-gradient(135deg,#0a2744,#0077b6);}
+.d-clim .dtop-bg{background:linear-gradient(135deg,#0a3322,#0d9c5a);}
+.d-air .dtop-bg{background:linear-gradient(135deg,#2d1a44,#7c3aed);}
+.dicon{font-size:3.5rem;z-index:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3));}
+.dbody{padding:1.5rem;}
+.dname{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:.4rem;}
+.ddesc{font-size:.85rem;color:var(--gray);line-height:1.68;margin-bottom:1rem;}
+.dtags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.2rem;}
+.dtag{background:var(--off);border-radius:50px;padding:.18rem .65rem;font-size:.72rem;font-weight:600;}
+.dlink{display:flex;align-items:center;justify-content:space-between;padding-top:.9rem;border-top:1px solid var(--border);font-size:.85rem;font-weight:700;color:var(--blue);}
+.darr{transition:transform .2s;}
+.dcard:hover .darr{transform:translateX(4px);}
+body.rtl .dcard:hover .darr{transform:translateX(-4px);}
+
+/* ══ PROJECTS ══ */
+.ptabs{display:flex;gap:.5rem;margin-bottom:1.8rem;flex-wrap:wrap;}
+.ptab{padding:.48rem 1.1rem;border:1px solid var(--border);border-radius:50px;background:#fff;font-size:.83rem;font-weight:600;color:var(--gray);transition:all .2s;}
+.ptab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem;}
+.pcard{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 38px rgba(0,0,0,.09);}
+.pimg{height:185px;background:linear-gradient(135deg,#023e8a,#0077b6);display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;overflow:hidden;}
+.pimg img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.pst{position:absolute;top:.6rem;left:.6rem;padding:.22rem .7rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:1px;}
+.sd{background:rgba(34,197,94,.14);border:1px solid #22c55e;color:#16a34a;}
+.sp{background:rgba(245,158,11,.14);border:1px solid var(--gold);color:#d97706;}
+.pbdy{padding:1.1rem;}
+.pcli{font-size:.7rem;color:var(--blue);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.3rem;}
+.ptit{font-size:.98rem;font-weight:700;margin-bottom:.5rem;}
+.pmeta{display:flex;gap:.8rem;flex-wrap:wrap;}
+.pmet{font-size:.76rem;color:var(--gray);}
+.pbar{margin-top:.7rem;}
+.pbar-lbl{display:flex;justify-content:space-between;font-size:.73rem;color:var(--gray);margin-bottom:.25rem;}
+.pbar-lbl strong{color:var(--gold);}
+.pbar-tr{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.pbar-fi{height:100%;background:linear-gradient(90deg,var(--blue),var(--lb));border-radius:2px;transition:width 1.2s ease;}
+
+/* BA Slider */
+.ba{position:relative;height:185px;overflow:hidden;cursor:col-resize;user-select:none;}
+.ba-a,.ba-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.8rem;}
+.ba-a img,.ba-b img{width:100%;height:100%;object-fit:cover;}
+.ba-a{z-index:1;}.ba-b{z-index:2;clip-path:inset(0 50% 0 0);}
+.ba-la{position:absolute;top:.5rem;padding:.18rem .55rem;border-radius:3px;font-size:.67rem;font-weight:700;z-index:5;letter-spacing:1px;}
+.ba-la.av{right:.5rem;background:rgba(0,0,0,.55);color:#fff;}
+.ba-la.ap{left:.5rem;background:var(--blue);color:#fff;}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;z-index:6;transform:translateX(-50%);}
+.ba-hdl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;z-index:7;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.3);font-size:.9rem;}
+
+/* ══ WHY ══ */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem;}
+.wcard{background:#fff;border:1px solid var(--border);border-radius:13px;padding:1.6rem;text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s;}
+.wcard:hover{transform:translateY(-4px);border-color:var(--lb);box-shadow:0 10px 30px rgba(0,119,182,.08);}
+.wi{font-size:2rem;margin-bottom:.8rem;}
+.wt{font-size:.95rem;font-weight:700;margin-bottom:.4rem;}
+.wd{font-size:.82rem;color:var(--gray);line-height:1.7;}
+
+/* ══ VIDEO ══ */
+.vid-in{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:center;}
+.vpts{list-style:none;margin-top:1.2rem;display:flex;flex-direction:column;gap:.7rem;}
+.vpts li{display:flex;align-items:center;gap:.7rem;font-size:.9rem;}
+.vck{width:20px;height:20px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.65rem;flex-shrink:0;}
+.vbox{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--dark);box-shadow:0 18px 55px rgba(0,0,0,.2);position:relative;}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:linear-gradient(135deg,#0a1828,#023e8a);cursor:pointer;transition:opacity .2s;}
+.vph:hover{opacity:.9;}
+.vplay{width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 24px rgba(0,0,0,.28);transition:transform .2s;}
+.vph:hover .vplay{transform:scale(1.1);}
+.vsoon{font-size:.82rem;color:rgba(255,255,255,.65);letter-spacing:1px;}
+.vinstr{background:#eff6ff;border:1px dashed var(--lb);border-radius:9px;padding:.8rem 1.1rem;margin-top:.9rem;font-size:.8rem;color:var(--blue);}
+
+/* ══ MEDIA UPLOADER ══ */
+.mtabs{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.mtab{padding:.45rem 1.1rem;border:1px solid var(--border);border-radius:50px;background:#fff;font-size:.82rem;font-weight:600;color:var(--gray);transition:all .2s;}
+.mtab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.uzone{border:2px dashed var(--border);border-radius:14px;padding:2.2rem 1.5rem;text-align:center;background:#fff;transition:border-color .2s,background .2s;position:relative;cursor:pointer;}
+.uzone:hover,.uzone.drag{border-color:var(--blue);background:#f0f8ff;}
+.uzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.uico{font-size:2.5rem;margin-bottom:.6rem;}
+.utit{font-size:.95rem;font-weight:700;margin-bottom:.3rem;}
+.usub{font-size:.82rem;color:var(--gray);margin-bottom:.8rem;}
+.ubtn{display:inline-block;background:var(--blue);color:#fff;padding:.5rem 1.4rem;border-radius:50px;font-weight:700;font-size:.85rem;pointer-events:none;}
+.mnote{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:.7rem 1.1rem;margin-top:.8rem;font-size:.79rem;color:#92400e;}
+.mcnt{font-size:.79rem;color:var(--gray);margin-top:.6rem;}
+.mgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:1.2rem;}
+.mitem{border-radius:9px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--border);}
+.mitem img,.mitem video{width:100%;height:100%;object-fit:cover;}
+.mdel{position:absolute;top:.35rem;right:.35rem;background:rgba(220,38,38,.85);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:.8rem;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
+.mitem:hover .mdel{opacity:1;}
+.mtyp{position:absolute;bottom:.35rem;left:.35rem;background:rgba(0,0,0,.6);color:#fff;font-size:.62rem;padding:.12rem .35rem;border-radius:3px;font-weight:700;}
+.memp{text-align:center;padding:1.5rem;color:var(--gray);font-size:.87rem;grid-column:1/-1;}
+
+/* ══ ABOUT ══ */
+.ab-in{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.abp{color:var(--gray);line-height:1.9;margin-bottom:.9rem;font-size:.93rem;}
+.abnums{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem;}
+.anum{background:var(--off);border-radius:11px;padding:1.1rem;text-align:center;}
+.an{font-family:'Poppins',sans-serif;font-size:1.9rem;font-weight:800;color:var(--blue);}
+.al{font-size:.76rem;color:var(--gray);margin-top:.15rem;}
+.stps{display:flex;flex-direction:column;}
+.stp{display:flex;gap:1rem;position:relative;}
+.stp:not(:last-child)::before{content:'';position:absolute;left:16px;top:36px;width:2px;height:calc(100%);background:linear-gradient(to bottom,var(--border),transparent);}
+body.rtl .stp:not(:last-child)::before{left:auto;right:16px;}
+.sn{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;font-size:.88rem;flex-shrink:0;}
+.sb{padding-bottom:1.6rem;}
+.st{font-weight:700;font-size:.92rem;margin-bottom:.2rem;}
+.sd2{font-size:.82rem;color:var(--gray);line-height:1.68;}
+
+/* ══ TESTIMONIALS ══ */
+.ttrack{display:flex;gap:1.1rem;overflow-x:auto;padding-bottom:.8rem;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.ttrack::-webkit-scrollbar{display:none;}
+.tcard{min-width:280px;background:#fff;border:1px solid var(--border);border-radius:13px;padding:1.5rem;scroll-snap-align:start;flex-shrink:0;}
+.tst{color:var(--gold);margin-bottom:.7rem;font-size:.88rem;letter-spacing:2px;}
+.ttx{font-size:.85rem;color:var(--gray);line-height:1.78;margin-bottom:1.1rem;font-style:italic;}
+.tau{display:flex;align-items:center;gap:.7rem;}
+.tav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--lb));display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#fff;}
+.tnm{font-weight:700;font-size:.85rem;}
+.trl{font-size:.73rem;color:var(--gray);}
+
+/* ══ CONTACT ══ */
+.ct-in{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;}
+.ccards{display:flex;flex-direction:column;gap:.7rem;margin-top:1.3rem;}
+.cc{display:flex;align-items:center;gap:.9rem;background:var(--off);border-radius:11px;padding:.9rem 1.1rem;}
+.ccico{width:40px;height:40px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;flex-shrink:0;}
+.cclbl{font-size:.7rem;color:var(--gray);letter-spacing:1px;text-transform:uppercase;}
+.ccval{font-weight:700;font-size:.92rem;margin-top:.1rem;}
+.wafull{display:flex;align-items:center;justify-content:center;gap:.6rem;background:#25D366;color:#fff;border-radius:11px;padding:.95rem;font-weight:700;font-size:.95rem;margin-top:1.1rem;transition:transform .2s;text-decoration:none;}
+.wafull:hover{transform:translateY(-2px);}
+.cfrm{background:var(--off);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;gap:.9rem;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.fg{display:flex;flex-direction:column;gap:.3rem;}
+.fg label{font-size:.8rem;font-weight:700;}
+.fg input,.fg textarea,.fg select{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem;font-family:'Cairo',sans-serif;font-size:.9rem;color:var(--dark);outline:none;transition:border-color .2s;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--blue);}
+.fg textarea{resize:vertical;min-height:85px;}
+.fg select option{background:#fff;}
+.fsend{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:.9rem;font-weight:700;font-size:.95rem;transition:background .2s,transform .2s;}
+.fsend:hover{background:var(--lb);transform:translateY(-1px);}
+
+/* ══ FOOTER ══ */
+footer{background:var(--dark);padding:1.8rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.flogo{font-family:'Poppins',sans-serif;font-weight:900;font-size:1.15rem;color:var(--lb);letter-spacing:2px;cursor:pointer;}
+.flogo span{color:#fff;}
+.fcopy{font-size:.79rem;color:rgba(255,255,255,.38);}
+
+/* ══ DETAIL PAGE ══ */
+.dhero{padding:110px 5% 3.5rem;background:linear-gradient(135deg,#0a1828,#023e8a 65%,#0077b6);position:relative;overflow:hidden;}
+.dhero::after{content:'';position:absolute;right:-5%;bottom:-15%;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none;}
+.dhi{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.dbc{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:rgba(255,255,255,.55);margin-bottom:1.3rem;flex-wrap:wrap;}
+.dbc .sep{color:rgba(255,255,255,.28);}
+.dbc .cur{color:rgba(255,255,255,.88);font-weight:600;}
+.dbc .home-lnk{cursor:pointer;transition:color .2s;}
+.dbc .home-lnk:hover{color:#fff;}
+.dh-icon{font-size:3.2rem;margin-bottom:.8rem;}
+.dhero h1{font-family:'Poppins',sans-serif;font-size:clamp(1.8rem,4.5vw,3rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:.9rem;}
+.dhero p{font-size:.97rem;color:rgba(255,255,255,.72);max-width:580px;line-height:1.8;margin-bottom:1.8rem;}
+.dhbtns{display:flex;gap:.8rem;flex-wrap:wrap;}
+.dstats{display:flex;gap:2.5rem;margin-top:2.2rem;flex-wrap:wrap;}
+.dst{text-align:center;}
+.dstn{font-family:'Poppins',sans-serif;font-size:1.9rem;font-weight:900;color:#48cae4;line-height:1;}
+.dstl{font-size:.7rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;margin-top:.2rem;}
+
+/* Detail services */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;margin-top:2.5rem;}
+.sc{background:#fff;border:1px solid var(--border);border-radius:13px;padding:1.6rem;transition:transform .3s,box-shadow .3s,border-color .3s;}
+.sc:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,119,182,.1);border-color:var(--lb);}
+.sci{font-size:2rem;margin-bottom:.8rem;}
+.scn{font-size:.95rem;font-weight:700;margin-bottom:.4rem;}
+.scd{font-size:.83rem;color:var(--gray);line-height:1.68;}
+
+/* Detail gallery */
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.9rem;margin-top:1.8rem;}
+.gi{border-radius:11px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#023e8a,#0077b6);display:flex;align-items:center;justify-content:center;font-size:2.8rem;cursor:pointer;position:relative;}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.gi:hover img{transform:scale(1.05);}
+.govl{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s;display:flex;align-items:center;justify-content:center;}
+.gi:hover .govl{background:rgba(0,0,0,.3);}
+.gzm{font-size:1.4rem;color:#fff;opacity:0;transition:opacity .3s;}
+.gi:hover .gzm{opacity:1;}
+
+/* CTA Banner */
+.cbanner{background:linear-gradient(135deg,#023e8a,#0077b6);border-radius:15px;padding:2.2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-top:3.5rem;}
+.cbanner h3{font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:.4rem;}
+.cbanner p{color:rgba(255,255,255,.72);font-size:.9rem;}
+
+/* Lightbox */
+.lbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:1rem;}
+.lbox img{max-width:95vw;max-height:90vh;border-radius:8px;object-fit:contain;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  nav{padding:0 4%;}
+  .nav-links,.nav-cta{display:none;}
+  .burger{display:flex;}
+  .hero-in{grid-template-columns:1fr;gap:2rem;text-align:center;}
+  .hero-sub{margin:0 auto 1.8rem;}
+  .hero-btns{justify-content:center;}
+  .dom-grid{grid-template-columns:1fr;}
+  .vid-in,.ab-in,.ct-in{grid-template-columns:1fr;gap:2.5rem;}
+  .frow{grid-template-columns:1fr;}
+  .sec{padding:4rem 4%;}
+  footer{padding:1.5rem 4%;flex-direction:column;text-align:center;}
+  .dhero{padding:88px 4% 3rem;}
+  .dstats{gap:1.5rem;}
+}
+</style>
+</head>
+<body class="ltr">
+
+<!-- ══════════ DATA ══════════ -->
+<script>
+/*================================================================
+  ✏️  ÉDITION FACILE — MODIFIEZ UNIQUEMENT CETTE ZONE
+  ================================================================
+  WA         → Numéro WhatsApp (sans + ni espaces)
+  VIDEOS     → Lien YouTube embed
+  PROJECTS   → Vos projets (ajoutez / modifiez)
+  GALLERY    → Photos par domaine (URLs)
+  ================================================================*/
+
+const WA = "212667689324";
+
+const VIDEOS = {
+  youtube: ""   // ex: "https://www.youtube.com/embed/XXXXXXXXXX"
+};
+
+const PROJECTS = [
+  {status:"done",  emoji:"🧊",ba:false,imgB:"",imgA:"",domain:"froid",
+   fr:{cli:"Restaurant — Casablanca", tit:"Chambre froide positive 12m²"},
+   ar:{cli:"مطعم — الدار البيضاء",   tit:"غرفة تبريد إيجابية 12م²"},
+   en:{cli:"Restaurant — Casablanca", tit:"Positive cold room 12m²"},
+   size:"12 m²", city:"Casablanca", prog:100},
+  {status:"done",  emoji:"❄️",ba:false,imgB:"",imgA:"",domain:"froid",
+   fr:{cli:"Boucherie — Marrakech",   tit:"Chambre de congélation 8m²"},
+   ar:{cli:"ملحمة — مراكش",          tit:"غرفة تجميد سلبية 8م²"},
+   en:{cli:"Butchery — Marrakech",    tit:"Freezer room 8m²"},
+   size:"8 m²", city:"Marrakech", prog:100},
+  {status:"done",  emoji:"🌬️",ba:false,imgB:"",imgA:"",domain:"clim",
+   fr:{cli:"Hôtel — Agadir",          tit:"Climatisation VRV 60 zones"},
+   ar:{cli:"فندق — أكادير",           tit:"تكييف VRV 60 منطقة"},
+   en:{cli:"Hotel — Agadir",          tit:"VRV AC 60 zones"},
+   size:"60 zones", city:"Agadir", prog:100},
+  {status:"progress",emoji:"🧊",ba:false,imgB:"",imgA:"",domain:"froid",
+   fr:{cli:"Supermarché — Rabat",     tit:"Chambre froide positive 20m²"},
+   ar:{cli:"سوبرماركت — الرباط",      tit:"غرفة تبريد إيجابية 20م²"},
+   en:{cli:"Supermarket — Rabat",     tit:"Positive cold room 20m²"},
+   size:"20 m²", city:"Rabat", prog:65},
+  {status:"done",  emoji:"💨",ba:false,imgB:"",imgA:"",domain:"air",
+   fr:{cli:"Usine — Tanger",          tit:"CTA & Ventilation industrielle"},
+   ar:{cli:"مصنع — طنجة",             tit:"معالجة هواء صناعية CTA"},
+   en:{cli:"Factory — Tangier",       tit:"Industrial AHU & Ventilation"},
+   size:"5000 m³/h", city:"Tanger", prog:100},
+  {status:"progress",emoji:"🌬️",ba:false,imgB:"",imgA:"",domain:"clim",
+   fr:{cli:"Centre commercial — Fès", tit:"Multi-split 40 unités"},
+   ar:{cli:"مركز تجاري — فاس",        tit:"مولتي سبليت 40 وحدة"},
+   en:{cli:"Shopping centre — Fès",   tit:"Multi-split 40 units"},
+   size:"40 unités", city:"Fès", prog:40},
+];
+
+/* Photos galerie (4 par domaine — laissez "" pour emoji par défaut) */
+const GAL = {
+  froid: ["","","",""],
+  clim:  ["","","",""],
+  air:   ["","","",""],
+};
+
+const TESTI = {
+  fr:[
+    {st:"★★★★★",tx:"DR TECH a installé notre chambre froide en 3 jours. Qualité parfaite, équipe sérieuse.",nm:"Mohammed A.",rl:"Restaurateur, Casablanca"},
+    {st:"★★★★★",tx:"La climatisation de notre hôtel fonctionne parfaitement depuis 2 ans. SAV très réactif.",nm:"Karim E.",rl:"Hôtellerie, Agadir"},
+    {st:"★★★★★",tx:"Projet VMC industriel livré dans les délais. Prix transparent, travail impeccable.",nm:"Sara M.",rl:"Industrie, Tanger"},
+  ],
+  ar:[
+    {st:"★★★★★",tx:"DR TECH ركّب غرفة التبريد في 3 أيام. جودة ممتازة وفريق جدي.",nm:"محمد أ.",rl:"صاحب مطعم، الدار البيضاء"},
+    {st:"★★★★★",tx:"تكييف فندقنا يعمل بكفاءة منذ سنتين. خدمة ما بعد البيع ممتازة.",nm:"كريم ع.",rl:"فندقة، أكادير"},
+    {st:"★★★★★",tx:"مشروع التهوية سُلِّم في الوقت المحدد. سعر شفاف وعمل لا تشوبه شائبة.",nm:"سارة م.",rl:"صناعة، طنجة"},
+  ],
+  en:[
+    {st:"★★★★★",tx:"DR TECH installed our cold room in 3 days. Perfect quality, serious team.",nm:"Mohammed A.",rl:"Restaurant, Casablanca"},
+    {st:"★★★★★",tx:"Our hotel AC has worked perfectly for 2 years. Very responsive after-sales.",nm:"Karim E.",rl:"Hospitality, Agadir"},
+    {st:"★★★★★",tx:"Industrial ventilation project delivered on time. Transparent pricing, impeccable work.",nm:"Sara M.",rl:"Industry, Tangier"},
+  ],
+};
+
+/* ───────── TRANSLATIONS ───────── */
+const T = {
+fr:{dir:"ltr",
+ pg:"DR TECH — Froid Industriel, Climatisation & Traitement d'Air",
+ nav:["Accueil","Froid Industriel","Climatisation","Traitement d'Air","Projets","Contact"],
+ ncta:"Devis Gratuit",
+ badge:"🇲🇦 Fabrication 100% Marocaine",
+ h1:["Votre Expert en","Froid Industriel","& Climatisation"],
+ hsub:"DR TECH — 20 ans d'expérience au Maroc en froid industriel, climatisation et traitement d'air.",
+ hbtns:["Nos domaines","💬 WhatsApp"],
+ hmet:["Ans","m² réalisés","Maroc"],
+ htags:["🧊 Froid Industriel","🌬️ Climatisation","💨 Traitement d'Air","🔧 Maintenance"],
+ dlbl:"Nos 3 Domaines d'Expertise",dtit:"Choisissez",dsp:"Votre Domaine",
+ doms:[
+  {k:"froid",ico:"🧊",nm:"Froid Industriel",
+   dc:"Chambres froides, entrepôts frigorifiques et solutions de conservation sur mesure.",
+   tags:["Chambre positive","Chambre négative","Sur mesure","Maintenance"],lk:"Découvrir →"},
+  {k:"clim",ico:"🌬️",nm:"Climatisation",
+   dc:"Installation et maintenance de systèmes de climatisation pour commerces, hôtels et industries.",
+   tags:["Split / Multi-split","VRV / VRF","Maintenance","Dépannage"],lk:"Découvrir →"},
+  {k:"air",ico:"💨",nm:"Traitement d'Air",
+   dc:"Ventilation, renouvellement d'air et traitement industriel pour une qualité d'air optimale.",
+   tags:["VMC","CTA / AHU","Filtration","Ingénierie"],lk:"Découvrir →"},
+ ],
+ plbl:"Nos Réalisations",ptit:"Projets",psp:"Récents",
+ tall:"Tous",tdone:"✅ Terminés",tprog:"🔄 En cours",
+ sdone:"Terminé",sprog:"En cours",psize:"Surface",pcity:"Ville",pprog:"Avancement",
+ wlbl:"Pourquoi Nous",wtit:"Ce Qui Nous",wsp:"Distingue",
+ why:[{i:"🏆",t:"20 Ans d'Expertise",d:"Deux décennies en froid industriel et climatisation."},{i:"🇲🇦",t:"Fabrication Locale",d:"Produits fabriqués au Maroc, délais imbattables."},{i:"💰",t:"Prix Transparents",d:"Devis clairs, aucune mauvaise surprise."},{i:"⚡",t:"Livraison Rapide",d:"Installation dans les meilleurs délais."},{i:"🔧",t:"SAV & Maintenance",d:"Interventions d'urgence et entretien préventif."},{i:"📐",t:"Étude Gratuite",d:"Analyse technique sans frais ni engagement."}],
+ vlbl:"En Vidéo",vtit:"Voyez Notre",vsp:"Savoir-Faire",
+ vsub:"Fabrication, installation et mise en service de A à Z.",
+ vpts:["Fabrication des équipements","Installation sur site","Mise en service et tests"],
+ vsoon:"Vidéo bientôt disponible",
+ vinstr:"✏️ Ajoutez votre lien YouTube dans VIDEOS.youtube en haut du fichier.",
+ mlbl:"Votre Galerie",mtit:"Photos &",msp:"Vidéos",
+ msub:"Chargez vos photos et vidéos directement depuis votre téléphone ou ordinateur.",
+ mall:"Tout",mimg:"📷 Photos",mvid:"🎬 Vidéos",
+ utit:"Glissez vos fichiers ici",usub:"ou cliquez pour choisir depuis votre appareil",ubtn:"Choisir des fichiers",
+ mnote:"⚠️ Fichiers affichés localement uniquement. Pour les publier, contactez votre développeur web.",
+ memp:"Aucun fichier chargé.",mcnt:"{t} fichier(s) — {i} photo(s), {v} vidéo(s)",
+ ablbl:"À Propos",abtit:"DR TECH —",absp:"20 Ans au Service du Froid",
+ abp1:"Entreprise marocaine spécialisée dans le froid industriel, la climatisation et le traitement d'air depuis 20 ans.",
+ abp2:"Du petit commerce local aux grandes unités industrielles — chaque projet reçoit le même niveau d'exigence.",
+ abn:["Ans d'expérience","m² réalisés","Clients","Interventions/an"],
+ proctit:"Notre Processus en 4 Étapes",
+ stps:[{t:"Étude & Devis",d:"Visite et proposition sous 24h."},{t:"Fabrication",d:"Qualité contrôlée dans notre atelier."},{t:"Installation",d:"Équipe dédiée, pose rapide et propre."},{t:"Mise en service",d:"Tests complets et remise des garanties."}],
+ abcta:"Demander un devis",
+ tlbl:"Témoignages",ttit:"Ce Que Disent",tsp:"Nos Clients",
+ ctlbl:"Contact",cttit:"Demandez Votre",ctsp:"Devis Gratuit",
+ ctp:"WhatsApp ou formulaire — réponse garantie en moins de 2h.",
+ cilbls:["Téléphone","Localisation","Horaires"],
+ ciloc:"Maroc — Couverture Nationale",cihrs:"Lun — Sam  |  8h00 — 19h00",
+ wabt:"Écrire sur WhatsApp",
+ fn:"Nom",fp:"Téléphone",ft:"Domaine",fd:"Votre projet",
+ fnp:"Votre nom",fdp:"Décrivez votre besoin...",
+ fopts:["Froid Industriel","Climatisation","Traitement d'Air","Maintenance","Autre"],
+ fsnd:"📤 Envoyer via WhatsApp",
+ wag:"Bonjour DR TECH,",wan:"Nom:",wap:"Tél:",wat:"Domaine:",wad:"Détails:",
+ foot:"© 2025 DR TECH — Tous droits réservés | Maroc",
+ back:"← Retour à l'accueil",
+ det:{
+  froid:{lbl:"Froid Industriel",h1a:"Chambres Froides",h1b:"& Stockage Frigorifique",
+   dc:"Solutions complètes de froid industriel — fabrication marocaine, installation sur site, maintenance garantie.",
+   sts:[{n:"20+",l:"Ans d'exp."},{n:"600+",l:"m² installés"},{n:"100%",l:"Maroc"}],
+   btns:["Demander un devis","💬 WhatsApp"],
+   slbl:"Nos Services",stit:"Ce Que Nous",ssp:"Proposons",
+   srvs:[{i:"🧊",n:"Chambre froide positive",d:"Conservation 0°C à +8°C. Panneaux 60mm. Idéale restaurants, boucheries, commerces."},{i:"❄️",n:"Chambre de congélation",d:"Congélation jusqu'à -25°C. Panneaux 100mm haute isolation."},{i:"🏭",n:"Entrepôt frigorifique",d:"Grandes surfaces de 50m² à 600m²+ conçues sur mesure."},{i:"🏥",n:"Froid pharmaceutique",d:"Chambres conformes aux normes sanitaires pour médicaments et vaccins."},{i:"🔧",n:"Maintenance & SAV",d:"Contrats préventifs et interventions d'urgence 24h/24."},{i:"📐",n:"Étude & Conception",d:"Dimensionnement thermique et devis gratuits."}],
+   glbl:"Nos Réalisations",gtit:"Galerie",gsp:"Froid Industriel",
+   cbnt:{t:"Prêt à démarrer votre projet ?",p:"Devis gratuit sous 24h — livraison rapide partout au Maroc.",btn:"Demander un devis"},
+   ctlbl:"Contact",cttit:"Demandez Votre",ctsp:"Devis Gratuit",ctp:"Réponse garantie en moins de 2h."},
+  clim:{lbl:"Climatisation",h1a:"Climatisation",h1b:"& Confort Thermique",
+   dc:"Installation, mise en service et maintenance de systèmes de climatisation pour tous types de locaux.",
+   sts:[{n:"20+",l:"Ans d'exp."},{n:"500+",l:"Installations"},{n:"24/7",l:"Maintenance"}],
+   btns:["Demander un devis","💬 WhatsApp"],
+   slbl:"Nos Services",stit:"Nos Solutions",ssp:"Climatisation",
+   srvs:[{i:"🌬️",n:"Split & Multi-Split",d:"Installation et maintenance pour bureaux, commerces et logements."},{i:"🏨",n:"VRV / VRF Industriel",d:"Systèmes haute capacité pour hôtels, centres commerciaux, industries."},{i:"🔄",n:"Dépannage Express",d:"Intervention rapide sur toutes marques — Daikin, Mitsubishi, Toshiba…"},{i:"📋",n:"Contrat de Maintenance",d:"Entretien préventif régulier pour prolonger la durée de vie."},{i:"🌡️",n:"Régulation & Automatisme",d:"Contrôle thermique intelligent pour optimiser la consommation."},{i:"📐",n:"Étude Thermique",d:"Calcul des charges et dimensionnement adapté à votre espace."}],
+   glbl:"Nos Réalisations",gtit:"Galerie",gsp:"Climatisation",
+   cbnt:{t:"Besoin d'une solution climatisation ?",p:"Devis gratuit sous 24h — intervention sur tout le Maroc.",btn:"Demander un devis"},
+   ctlbl:"Contact",cttit:"Demandez Votre",ctsp:"Devis Gratuit",ctp:"Réponse garantie en moins de 2h."},
+  air:{lbl:"Traitement d'Air",h1a:"Traitement d'Air",h1b:"& Ventilation Industrielle",
+   dc:"Renouvellement d'air, ventilation mécanique et traitement industriel pour environnements professionnels.",
+   sts:[{n:"20+",l:"Ans d'exp."},{n:"100k+",l:"m³/h traités"},{n:"∞",l:"Qualité de l'air"}],
+   btns:["Demander un devis","💬 WhatsApp"],
+   slbl:"Nos Services",stit:"Nos Solutions",ssp:"Traitement d'Air",
+   srvs:[{i:"💨",n:"VMC & Ventilation",d:"Systèmes de ventilation mécanique pour renouvellement d'air et extraction."},{i:"🏭",n:"Centrale de Traitement d'Air (CTA)",d:"Unités pour usines, laboratoires, hôpitaux et grandes surfaces."},{i:"🔬",n:"Filtration & Dépoussiérage",d:"Solutions pour salles propres, industries pharmaceutiques et alimentaires."},{i:"💧",n:"Humidification / Déshumidification",d:"Contrôle du taux d'humidité pour produits et personnel."},{i:"🌬️",n:"Hottes & Extraction",d:"Installation de hottes industrielles et extraction pour cuisines et ateliers."},{i:"📐",n:"Étude Aéraulique",d:"Calculs de débit, plans de réseau et dimensionnement sur mesure."}],
+   glbl:"Nos Réalisations",gtit:"Galerie",gsp:"Traitement d'Air",
+   cbnt:{t:"Besoin d'une solution traitement d'air ?",p:"Étude et devis gratuits — nous intervenons sur tout le Maroc.",btn:"Demander un devis"},
+   ctlbl:"Contact",cttit:"Demandez Votre",ctsp:"Devis Gratuit",ctp:"Réponse garantie en moins de 2h."},
+ },
+},
+ar:{dir:"rtl",
+ pg:"DR TECH — التبريد الصناعي والتكييف ومعالجة الهواء",
+ nav:["الرئيسية","التبريد الصناعي","التكييف","معالجة الهواء","المشاريع","التواصل"],
+ ncta:"عرض سعر مجاني",
+ badge:"🇲🇦 صناعة مغربية 100%",
+ h1:["خبيرك في","التبريد الصناعي","والتكييف"],
+ hsub:"DR TECH — 20 سنة خبرة بالمغرب في التبريد الصناعي والتكييف ومعالجة الهواء.",
+ hbtns:["مجالاتنا","💬 واتساب"],
+ hmet:["سنة","م² منجزة","المغرب"],
+ htags:["🧊 التبريد الصناعي","🌬️ التكييف","💨 معالجة الهواء","🔧 الصيانة"],
+ dlbl:"مجالات خبرتنا الثلاثة",dtit:"اختر",dsp:"مجالك",
+ doms:[
+  {k:"froid",ico:"🧊",nm:"التبريد الصناعي",dc:"غرف التبريد والمستودعات وحلول الحفظ على القياس.",tags:["غرفة إيجابية","غرفة سلبية","على القياس","صيانة"],lk:"اكتشف →"},
+  {k:"clim",ico:"🌬️",nm:"التكييف",dc:"تركيب وصيانة أنظمة التكييف للمحلات والفنادق والمنشآت.",tags:["سبليت/مولتي","VRV / VRF","صيانة","إصلاح"],lk:"اكتشف →"},
+  {k:"air",ico:"💨",nm:"معالجة الهواء",dc:"التهوية وتجديد الهواء والمعالجة الصناعية لجودة هواء مثلى.",tags:["VMC","CTA / AHU","تنقية","هندسة"],lk:"اكتشف →"},
+ ],
+ plbl:"إنجازاتنا",ptit:"المشاريع",psp:"الأخيرة",
+ tall:"الكل",tdone:"✅ منجزة",tprog:"🔄 جارية",
+ sdone:"منجز",sprog:"جاري التنفيذ",psize:"المساحة",pcity:"المدينة",pprog:"نسبة الإنجاز",
+ wlbl:"لماذا نحن",wtit:"ما يميزنا",wsp:"عن الجميع",
+ why:[{i:"🏆",t:"20 سنة خبرة",d:"عشرون سنة في التبريد والتكييف الصناعي."},{i:"🇲🇦",t:"صناعة محلية",d:"منتجات مصنوعة بالمغرب لتسليم سريع."},{i:"💰",t:"أسعار شفافة",d:"عروض أسعار واضحة بدون مفاجآت."},{i:"⚡",t:"تسليم سريع",d:"توصيل وتركيب في أقرب الآجال."},{i:"🔧",t:"صيانة وخدمة",d:"تدخلات طارئة وصيانة دورية."},{i:"📐",t:"دراسة مجانية",d:"تحليل تقني بدون تكلفة."}],
+ vlbl:"فيديو",vtit:"شاهد",vsp:"خبرتنا",
+ vsub:"التصنيع والتركيب والتشغيل من البداية إلى النهاية.",
+ vpts:["تصنيع المعدات والبانوهات","التركيب في الموقع","التشغيل والاختبارات"],
+ vsoon:"الفيديو قريباً",
+ vinstr:"✏️ أضف رابط يوتيوب في VIDEOS.youtube أعلى الملف.",
+ mlbl:"معرضك",mtit:"الصور",msp:"والفيديوهات",
+ msub:"حمّل صورك وفيديوهاتك مباشرة من هاتفك أو حاسوبك.",
+ mall:"الكل",mimg:"📷 صور",mvid:"🎬 فيديوهات",
+ utit:"اسحب ملفاتك هنا",usub:"أو انقر لاختيار الملفات من جهازك",ubtn:"اختر ملفات",
+ mnote:"⚠️ الملفات تُعرض محلياً فقط. لنشرها، تواصل مع مطور الموقع.",
+ memp:"لم يتم تحميل أي ملف بعد.",mcnt:"{t} ملف — {i} صورة، {v} فيديو",
+ ablbl:"من نحن",abtit:"DR TECH —",absp:"20 سنة في خدمة التبريد",
+ abp1:"شركة مغربية متخصصة في التبريد الصناعي والتكييف ومعالجة الهواء منذ 20 سنة.",
+ abp2:"من المحل الصغير إلى المنشآت الكبرى — كل مشروع يحظى بنفس مستوى الجودة.",
+ abn:["سنة خبرة","م² منجزة","عميل","تدخل/سنة"],
+ proctit:"طريقة عملنا في 4 خطوات",
+ stps:[{t:"دراسة وعرض سعر",d:"زيارة ومقترح خلال 24 ساعة."},{t:"التصنيع",d:"جودة مراقبة في ورشتنا."},{t:"التركيب",d:"فريق متخصص، تركيب سريع ونظيف."},{t:"التشغيل",d:"اختبارات شاملة وتسليم الضمانات."}],
+ abcta:"اطلب عرض سعر",
+ tlbl:"شهادات العملاء",ttit:"ماذا يقول",tsp:"عملاؤنا",
+ ctlbl:"التواصل",cttit:"اطلب عرض سعرك",ctsp:"المجاني",
+ ctp:"واتساب أو النموذج — ضمان الرد في أقل من ساعتين.",
+ cilbls:["هاتف","الموقع","ساعات العمل"],
+ ciloc:"المغرب — تغطية وطنية",cihrs:"الاثنين — السبت  |  8ص — 7م",
+ wabt:"راسلنا على واتساب",
+ fn:"الاسم",fp:"رقم الهاتف",ft:"المجال",fd:"تفاصيل مشروعك",
+ fnp:"اسمك",fdp:"صف احتياجاتك...",
+ fopts:["التبريد الصناعي","التكييف","معالجة الهواء","صيانة","أخرى"],
+ fsnd:"📤 أرسل عبر واتساب",
+ wag:"مرحبا DR TECH،",wan:"الاسم:",wap:"الهاتف:",wat:"المجال:",wad:"التفاصيل:",
+ foot:"© 2025 DR TECH — جميع الحقوق محفوظة | المغرب",
+ back:"→ العودة للرئيسية",
+ det:{
+  froid:{lbl:"التبريد الصناعي",h1a:"غرف التبريد",h1b:"والتخزين الفريجوريفي",
+   dc:"حلول متكاملة للتبريد الصناعي — تصنيع مغربي، تركيب في الموقع، صيانة مضمونة.",
+   sts:[{n:"20+",l:"سنة خبرة"},{n:"600+",l:"م² مثبتة"},{n:"100%",l:"صنع بالمغرب"}],
+   btns:["اطلب عرض سعر","💬 واتساب"],
+   slbl:"خدماتنا",stit:"ما نقدمه",ssp:"في التبريد",
+   srvs:[{i:"🧊",n:"غرفة تبريد إيجابية",d:"حفظ 0°C إلى +8°C. بانوهات 60ملم. مثالية للمطاعم والملاحم."},{i:"❄️",n:"غرفة تجميد سلبية",d:"تجميد حتى -25°C. بانوهات 100ملم عالية العزل."},{i:"🏭",n:"مستودع تبريد",d:"مساحات من 50م² إلى 600م²+ على القياس."},{i:"🏥",n:"تبريد صيدلاني",d:"غرف برودة للأدوية واللقاحات وفق المعايير الصحية."},{i:"🔧",n:"الصيانة والخدمة",d:"عقود صيانة دورية وتدخلات طارئة على مدار الساعة."},{i:"📐",n:"الدراسة والتصميم",d:"حسابات حرارية ومخططات وعروض أسعار مجانية."}],
+   glbl:"إنجازاتنا",gtit:"معرض",gsp:"التبريد الصناعي",
+   cbnt:{t:"جاهز لبدء مشروعك؟",p:"عرض سعر مجاني خلال 24 ساعة — تسليم سريع في كل المغرب.",btn:"اطلب عرض سعر"},
+   ctlbl:"التواصل",cttit:"اطلب عرض سعرك",ctsp:"المجاني",ctp:"ضمان الرد في أقل من ساعتين."},
+  clim:{lbl:"التكييف",h1a:"التكييف",h1b:"والراحة الحرارية",
+   dc:"تركيب وتشغيل وصيانة أنظمة التكييف لكل أنواع المحلات والمنشآت.",
+   sts:[{n:"20+",l:"سنة خبرة"},{n:"500+",l:"تركيب"},{n:"24/7",l:"صيانة"}],
+   btns:["اطلب عرض سعر","💬 واتساب"],
+   slbl:"خدماتنا",stit:"حلولنا",ssp:"في التكييف",
+   srvs:[{i:"🌬️",n:"سبليت ومولتي سبليت",d:"تركيب وصيانة لمكاتب ومحلات ومساكن."},{i:"🏨",n:"VRV / VRF الصناعي",d:"أنظمة عالية السعة للفنادق والمراكز التجارية."},{i:"🔄",n:"الإصلاح السريع",d:"تدخل سريع على جميع الماركات العالمية."},{i:"📋",n:"عقد الصيانة",d:"صيانة دورية لإطالة عمر معداتك."},{i:"🌡️",n:"الأتمتة والتحكم",d:"أنظمة تحكم ذكية لتحسين استهلاك الطاقة."},{i:"📐",n:"الدراسة الحرارية",d:"حساب الأحمال والتصميم المناسب لمساحتك."}],
+   glbl:"إنجازاتنا",gtit:"معرض",gsp:"التكييف",
+   cbnt:{t:"تحتاج حلاً للتكييف؟",p:"عرض سعر مجاني خلال 24 ساعة — نتدخل في كل المغرب.",btn:"اطلب عرض سعر"},
+   ctlbl:"التواصل",cttit:"اطلب عرض سعرك",ctsp:"المجاني",ctp:"ضمان الرد في أقل من ساعتين."},
+  air:{lbl:"معالجة الهواء",h1a:"معالجة الهواء",h1b:"والتهوية الصناعية",
+   dc:"تجديد الهواء والتهوية الآلية ومعالجة الهواء للبيئات الصناعية والتجارية.",
+   sts:[{n:"20+",l:"سنة خبرة"},{n:"100k+",l:"م³/س معالجة"},{n:"∞",l:"جودة الهواء"}],
+   btns:["اطلب عرض سعر","💬 واتساب"],
+   slbl:"خدماتنا",stit:"حلولنا",ssp:"في معالجة الهواء",
+   srvs:[{i:"💨",n:"VMC والتهوية",d:"أنظمة تهوية آلية لتجديد الهواء والاستخراج."},{i:"🏭",n:"مراكز معالجة الهواء (CTA)",d:"وحدات للمصانع والمختبرات والمستشفيات."},{i:"🔬",n:"التنقية وإزالة الغبار",d:"حلول لغرف نظيفة وصناعات دوائية وغذائية."},{i:"💧",n:"الترطيب وإزالة الرطوبة",d:"التحكم في نسبة الرطوبة لحماية منتجاتك."},{i:"🌬️",n:"الهود والاستخراج",d:"تركيب هودات صناعية وأنظمة استخراج."},{i:"📐",n:"الدراسة الأيرولوجية",d:"حسابات التدفق وخطط الشبكة على القياس."}],
+   glbl:"إنجازاتنا",gtit:"معرض",gsp:"معالجة الهواء",
+   cbnt:{t:"تحتاج حلاً لمعالجة الهواء؟",p:"دراسة وعرض سعر مجانيان — نتدخل في كل أنحاء المغرب.",btn:"اطلب عرض سعر"},
+   ctlbl:"التواصل",cttit:"اطلب عرض سعرك",ctsp:"المجاني",ctp:"ضمان الرد في أقل من ساعتين."},
+ },
+},
+en:{dir:"ltr",
+ pg:"DR TECH — Industrial Cold, Air Conditioning & Air Treatment",
+ nav:["Home","Industrial Cold","Air Conditioning","Air Treatment","Projects","Contact"],
+ ncta:"Free Quote",
+ badge:"🇲🇦 100% Moroccan Manufacturing",
+ h1:["Your Expert in","Industrial Cold","& Air Conditioning"],
+ hsub:"DR TECH — 20 years of experience in Morocco in industrial cold, air conditioning and air treatment.",
+ hbtns:["Our domains","💬 WhatsApp"],
+ hmet:["Years","m² built","Morocco"],
+ htags:["🧊 Industrial Cold","🌬️ Air Conditioning","💨 Air Treatment","🔧 Maintenance"],
+ dlbl:"Our 3 Areas of Expertise",dtit:"Choose",dsp:"Your Domain",
+ doms:[
+  {k:"froid",ico:"🧊",nm:"Industrial Cold",dc:"Cold rooms, refrigerated warehouses and custom storage solutions.",tags:["Positive room","Negative room","Custom","Maintenance"],lk:"Discover →"},
+  {k:"clim",ico:"🌬️",nm:"Air Conditioning",dc:"Installation and maintenance of AC systems for retail, hotels and industries.",tags:["Split / Multi-split","VRV / VRF","Maintenance","Repair"],lk:"Discover →"},
+  {k:"air",ico:"💨",nm:"Air Treatment",dc:"Ventilation, air renewal and industrial treatment for optimal air quality.",tags:["HRV / VMC","AHU / CTA","Filtration","Engineering"],lk:"Discover →"},
+ ],
+ plbl:"Our Portfolio",ptit:"Recent",psp:"Projects",
+ tall:"All",tdone:"✅ Completed",tprog:"🔄 In Progress",
+ sdone:"Completed",sprog:"In Progress",psize:"Size",pcity:"City",pprog:"Progress",
+ wlbl:"Why Us",wtit:"What Sets Us",wsp:"Apart",
+ why:[{i:"🏆",t:"20 Years Expertise",d:"Two decades in industrial cold and HVAC."},{i:"🇲🇦",t:"Local Manufacturing",d:"Made in Morocco for unbeatable lead times."},{i:"💰",t:"Transparent Pricing",d:"Clear quotes, no surprises on delivery."},{i:"⚡",t:"Fast Delivery",d:"Installation in record time."},{i:"🔧",t:"After-Sales & Maintenance",d:"Emergency interventions and preventive care."},{i:"📐",t:"Free Study",d:"Technical analysis at no charge or commitment."}],
+ vlbl:"On Video",vtit:"Watch Our",vsp:"Expertise",
+ vsub:"Manufacturing, installation and commissioning from A to Z.",
+ vpts:["Equipment manufacturing","On-site installation","Commissioning and testing"],
+ vsoon:"Video coming soon",
+ vinstr:"✏️ Add your YouTube link in VIDEOS.youtube at the top of the file.",
+ mlbl:"Your Gallery",mtit:"Photos &",msp:"Videos",
+ msub:"Upload your project photos and videos from your phone or computer.",
+ mall:"All",mimg:"📷 Photos",mvid:"🎬 Videos",
+ utit:"Drag your files here",usub:"or click to choose from your device",ubtn:"Choose files",
+ mnote:"⚠️ Files displayed locally only. To publish online, contact your web developer.",
+ memp:"No files uploaded yet.",mcnt:"{t} file(s) — {i} photo(s), {v} video(s)",
+ ablbl:"About Us",abtit:"DR TECH —",absp:"20 Years of Cold Expertise",
+ abp1:"Moroccan company specialising in industrial cold, air conditioning and air treatment for 20 years.",
+ abp2:"From small local shops to large industrial facilities — every project gets the same level of quality.",
+ abn:["Years experience","m² completed","Clients","Interventions/yr"],
+ proctit:"Our 4-Step Process",
+ stps:[{t:"Study & Free Quote",d:"Site visit and proposal within 24h."},{t:"Manufacturing",d:"Quality controlled in our workshop."},{t:"Installation",d:"Dedicated team, fast and clean."},{t:"Commissioning",d:"Full tests and warranty handover."}],
+ abcta:"Request a quote",
+ tlbl:"Reviews",ttit:"What Our",tsp:"Clients Say",
+ ctlbl:"Contact",cttit:"Request Your",ctsp:"Free Quote",
+ ctp:"WhatsApp or form — reply guaranteed within 2 hours.",
+ cilbls:["Phone","Location","Hours"],
+ ciloc:"Morocco — Nationwide",cihrs:"Mon — Sat  |  8am — 7pm",
+ wabt:"Write on WhatsApp",
+ fn:"Name",fp:"Phone",ft:"Domain",fd:"Your project",
+ fnp:"Your name",fdp:"Describe your need...",
+ fopts:["Industrial Cold","Air Conditioning","Air Treatment","Maintenance","Other"],
+ fsnd:"📤 Send via WhatsApp",
+ wag:"Hello DR TECH,",wan:"Name:",wap:"Phone:",wat:"Domain:",wad:"Details:",
+ foot:"© 2025 DR TECH — All rights reserved | Morocco",
+ back:"← Back to home",
+ det:{
+  froid:{lbl:"Industrial Cold",h1a:"Cold Rooms",h1b:"& Refrigerated Storage",
+   dc:"Complete industrial cold solutions — Moroccan manufacturing, on-site installation, guaranteed maintenance.",
+   sts:[{n:"20+",l:"Years exp."},{n:"600+",l:"m² installed"},{n:"100%",l:"Made in Morocco"}],
+   btns:["Request a quote","💬 WhatsApp"],
+   slbl:"Our Services",stit:"What We",ssp:"Offer",
+   srvs:[{i:"🧊",n:"Positive cold room",d:"Storage 0°C to +8°C. 60mm panels. Ideal for restaurants and retail."},{i:"❄️",n:"Freezer room",d:"Freezing to -25°C. 100mm high-insulation panels."},{i:"🏭",n:"Refrigerated warehouse",d:"Large cold storage from 50m² to 600m²+, custom designed."},{i:"🏥",n:"Pharmaceutical cold",d:"Rooms for medicines and vaccines compliant with sanitary standards."},{i:"🔧",n:"Maintenance & After-Sales",d:"Preventive contracts and 24h emergency interventions."},{i:"📐",n:"Study & Design",d:"Thermal calculations and free quotes for your project."}],
+   glbl:"Our Work",gtit:"Gallery",gsp:"Industrial Cold",
+   cbnt:{t:"Ready to start your project?",p:"Free quote within 24h — fast delivery across Morocco.",btn:"Request a quote"},
+   ctlbl:"Contact",cttit:"Request Your",ctsp:"Free Quote",ctp:"Reply guaranteed within 2 hours."},
+  clim:{lbl:"Air Conditioning",h1a:"Air Conditioning",h1b:"& Thermal Comfort",
+   dc:"Installation, commissioning and maintenance of AC systems for all types of premises.",
+   sts:[{n:"20+",l:"Years exp."},{n:"500+",l:"Installations"},{n:"24/7",l:"Maintenance"}],
+   btns:["Request a quote","💬 WhatsApp"],
+   slbl:"Our Services",stit:"Our AC",ssp:"Solutions",
+   srvs:[{i:"🌬️",n:"Split & Multi-Split",d:"Installation and maintenance for offices, shops and homes."},{i:"🏨",n:"Industrial VRV / VRF",d:"High-capacity systems for hotels, malls and industries."},{i:"🔄",n:"Express Repair",d:"Fast intervention on all brands — Daikin, Mitsubishi, Toshiba…"},{i:"📋",n:"Maintenance Contract",d:"Regular preventive servicing to extend equipment life."},{i:"🌡️",n:"Control & Automation",d:"Smart thermal controls to optimise energy consumption."},{i:"📐",n:"Thermal Study",d:"Heat load calculations and right-sizing for your space."}],
+   glbl:"Our Work",gtit:"Gallery",gsp:"Air Conditioning",
+   cbnt:{t:"Need an AC solution?",p:"Free quote within 24h — nationwide service across Morocco.",btn:"Request a quote"},
+   ctlbl:"Contact",cttit:"Request Your",ctsp:"Free Quote",ctp:"Reply guaranteed within 2 hours."},
+  air:{lbl:"Air Treatment",h1a:"Air Treatment",h1b:"& Industrial Ventilation",
+   dc:"Air renewal, mechanical ventilation and air treatment for industrial and commercial environments.",
+   sts:[{n:"20+",l:"Years exp."},{n:"100k+",l:"m³/h treated"},{n:"∞",l:"Air quality"}],
+   btns:["Request a quote","💬 WhatsApp"],
+   slbl:"Our Services",stit:"Our Air",ssp:"Solutions",
+   srvs:[{i:"💨",n:"HRV & Ventilation",d:"Mechanical ventilation for air renewal and extraction."},{i:"🏭",n:"Air Handling Units (AHU)",d:"Units for factories, labs, hospitals and large spaces."},{i:"🔬",n:"Filtration & Dust Extraction",d:"Filtration for clean rooms, pharma and food industries."},{i:"💧",n:"Humidification / Dehumidification",d:"Humidity control to protect products and staff."},{i:"🌬️",n:"Hoods & Extraction",d:"Industrial hoods and extraction for kitchens and workshops."},{i:"📐",n:"Aeraulic Study",d:"Flow calculations, network plans and sizing on demand."}],
+   glbl:"Our Work",gtit:"Gallery",gsp:"Air Treatment",
+   cbnt:{t:"Need an air treatment solution?",p:"Free study and quote — we operate across all Morocco.",btn:"Request a quote"},
+   ctlbl:"Contact",cttit:"Request Your",ctsp:"Free Quote",ctp:"Reply guaranteed within 2 hours."},
+ },
+},
+};
+</script>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="topnav">
+  <div class="logo" onclick="goHome()">DR<span> TECH</span></div>
+  <ul class="nav-links" id="navlinks"></ul>
+  <div class="nav-right">
+    <div class="lang-sw">
+      <button class="lb active" onclick="setLang('fr')">FR</button>
+      <button class="lb" onclick="setLang('ar')">AR</button>
+      <button class="lb" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-cta" id="navcta" onclick="goCt()"></button>
+  </div>
+  <button class="burger" onclick="togMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mobmenu"></div>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="badge"><span class="bdot"></span><span id="hbadge"></span></div>
+      <h1><span id="hh1"></span><br><em id="hh2"></em><br><span id="hh3"></span></h1>
+      <p class="hero-sub" id="hsub"></p>
+      <div class="hero-btns">
+        <button class="btn-wh" onclick="scrollSec('domains')" id="hb1"></button>
+        <a class="btn-wa" id="hb2" href="#" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span id="hb2t"></span></a>
+      </div>
+    </div>
+    <div class="hcard">
+      <div class="mrow">
+        <div class="met"><div class="mn">20+</div><div class="ml" id="hm1"></div></div>
+        <div class="mdiv"></div>
+        <div class="met"><div class="mn">600+</div><div class="ml" id="hm2"></div></div>
+        <div class="mdiv"></div>
+        <div class="met"><div class="mn">100%</div><div class="ml" id="hm3"></div></div>
+      </div>
+      <div class="htags" id="htgs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="sec" id="domains">
+  <div class="wrap">
+    <div class="sh reveal"><div class="slbl" id="dlbl"></div><h2 class="stitle"><span id="dtit"></span> <span id="dsp"></span></h2></div>
+    <div class="dom-grid reveal" id="domgrid"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec sec-alt" id="projects">
+  <div class="wrap">
+    <div class="sh reveal"><div class="slbl" id="plbl"></div><h2 class="stitle"><span id="ptit"></span> <span id="psp"></span></h2></div>
+    <div class="ptabs reveal" id="ptabs"></div>
+    <div class="pgrid reveal" id="pgrid"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sh reveal"><div class="slbl" id="wlbl"></div><h2 class="stitle"><span id="wtit"></span> <span id="wsp"></span></h2></div>
+    <div class="wgrid reveal" id="wgrid"></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="sec sec-alt" id="video-s">
+  <div class="wrap">
+    <div class="vid-in">
+      <div class="reveal">
+        <div class="slbl" id="vlbl"></div>
+        <h2 class="stitle"><span id="vtit"></span> <span id="vsp"></span></h2>
+        <p class="ssub" id="vsub"></p>
+        <ul class="vpts" id="vpts"></ul>
+      </div>
+      <div class="reveal">
+        <div class="vbox" id="vbox"></div>
+        <div class="vinstr" id="vinstr"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section class="sec" id="media-s">
+  <div class="wrap">
+    <div class="sh reveal"><div class="slbl" id="mlbl"></div><h2 class="stitle"><span id="mtit"></span> <span id="msp"></span></h2><p class="ssub" id="msub"></p></div>
+    <div class="reveal">
+      <div class="mtabs">
+        <button class="mtab active" onclick="swMed('all')" id="mt0"></button>
+        <button class="mtab" onclick="swMed('image')" id="mt1"></button>
+        <button class="mtab" onclick="swMed('video')" id="mt2"></button>
+      </div>
+      <div class="uzone" id="uzone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="dropFiles(event)">
+        <input type="file" id="finput" multiple accept="image/*,video/*" onchange="addFiles(this.files)">
+        <div class="uico">📁</div>
+        <div class="utit" id="utit"></div>
+        <div class="usub" id="usub"></div>
+        <span class="ubtn" id="ubtn"></span>
+      </div>
+      <div class="mnote" id="mnote"></div>
+      <div class="mcnt" id="mcnt"></div>
+      <div class="mgal" id="mgal"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec-alt" id="about">
+  <div class="wrap">
+    <div class="ab-in">
+      <div class="reveal">
+        <div class="slbl" id="ablbl"></div>
+        <h2 class="stitle"><span id="abtit"></span> <span id="absp"></span></h2>
+        <p class="abp" id="abp1"></p><p class="abp" id="abp2"></p>
+        <div class="abnums">
+          <div class="anum"><div class="an">20+</div><div class="al" id="an1"></div></div>
+          <div class="anum"><div class="an">600+</div><div class="al" id="an2"></div></div>
+          <div class="anum"><div class="an">200+</div><div class="al" id="an3"></div></div>
+          <div class="anum"><div class="an">500+</div><div class="al" id="an4"></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div style="font-size:.95rem;font-weight:700;color:var(--blue);margin-bottom:1.3rem;" id="proctit"></div>
+        <div class="stps" id="stps"></div>
+        <button class="btn-bl" style="margin-top:1.4rem;" onclick="goCt()" id="abcta"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="testi">
+  <div class="wrap">
+    <div class="sh reveal"><div class="slbl" id="tlbl"></div><h2 class="stitle"><span id="ttit"></span> <span id="tsp"></span></h2></div>
+    <div class="ttrack reveal" id="ttrack"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-alt" id="contact">
+  <div class="wrap">
+    <div class="ct-in">
+      <div class="reveal">
+        <div class="slbl" id="ctlbl"></div>
+        <h2 class="stitle"><span id="cttit"></span> <span id="ctsp"></span></h2>
+        <p class="ssub" id="ctp"></p>
+        <div class="ccards">
+          <div class="cc"><div class="ccico">📞</div><div><div class="cclbl" id="cil1"></div><div class="ccval">+212 667 689 324</div></div></div>
+          <div class="cc"><div class="ccico">🇲🇦</div><div><div class="cclbl" id="cil2"></div><div class="ccval" id="ciloc"></div></div></div>
+          <div class="cc"><div class="ccico">⏰</div><div><div class="cclbl" id="cil3"></div><div class="ccval" id="cihrs"></div></div></div>
+        </div>
+        <a class="wafull" id="wafull" href="#" target="_blank"><svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span id="wabtnl"></span></a>
+      </div>
+      <div class="cfrm reveal">
+        <div class="frow">
+          <div class="fg"><label id="lfn"></label><input type="text" id="cfn"></div>
+          <div class="fg"><label id="lfp"></label><input type="tel" id="cfp" placeholder="+212 6XX XXX XXX"></div>
+        </div>
+        <div class="fg"><label id="lft"></label><select id="cft"></select></div>
+        <div class="fg"><label id="lfd"></label><textarea id="cfd"></textarea></div>
+        <button class="fsend" id="cfsend" onclick="sendWA('home')"></button>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="flogo" onclick="goHome()">DR<span> TECH</span></div><div class="fcopy" id="fcopy"></div></footer>
+</div><!-- /page-home -->
+
+<!-- ══════════ DETAIL PAGE ══════════ -->
+<div class="page" id="page-detail">
+<div class="dhero">
+  <div class="dhi">
+    <div class="dbc">
+      <span class="home-lnk" onclick="goHome()">DR TECH</span>
+      <span class="sep">›</span>
+      <span class="cur" id="dbc"></span>
+    </div>
+    <div class="dh-icon" id="dico"></div>
+    <h1><span id="dh1a"></span> <span id="dh1b"></span></h1>
+    <p id="ddesc"></p>
+    <div class="dhbtns">
+      <button class="btn-wh" onclick="scrollDet('dct')" id="db1"></button>
+      <a class="btn-wa" id="db2" href="#" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span id="db2t">WhatsApp</span></a>
+    </div>
+    <div class="dstats" id="dstats"></div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sh"><div class="slbl" id="dslbl"></div><h2 class="stitle"><span id="dstit"></span> <span id="dssp"></span></h2></div>
+    <div class="sgrid" id="dsrvs"></div>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="sh"><div class="slbl" id="dglbl"></div><h2 class="stitle"><span id="dgtit"></span> <span id="dgsp"></span></h2></div>
+    <div class="ggrid" id="dgal"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sh"><div class="slbl" id="dprlbl"></div><h2 class="stitle"><span id="dprtit"></span> <span id="dprsp"></span></h2></div>
+    <div class="pgrid" id="dproj"></div>
+    <div class="cbanner" id="dcbn">
+      <div><h3 id="dcbt"></h3><p id="dcbp"></p></div>
+      <button class="btn-wh" onclick="scrollDet('dct')" id="dcbb"></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="dct">
+  <div class="wrap">
+    <div class="ct-in">
+      <div>
+        <div class="slbl" id="dctlbl"></div>
+        <h2 class="stitle"><span id="dcttit"></span> <span id="dctsp"></span></h2>
+        <p class="ssub" id="dctp"></p>
+        <div class="ccards">
+          <div class="cc"><div class="ccico">📞</div><div><div class="cclbl" id="dcil1"></div><div class="ccval">+212 667 689 324</div></div></div>
+          <div class="cc"><div class="ccico">🇲🇦</div><div><div class="cclbl" id="dcil2"></div><div class="ccval" id="dciloc"></div></div></div>
+          <div class="cc"><div class="ccico">⏰</div><div><div class="cclbl" id="dcil3"></div><div class="ccval" id="dcihrs"></div></div></div>
+        </div>
+        <a class="wafull" id="dwafull" href="#" target="_blank"><svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span id="dwabtnl"></span></a>
+      </div>
+      <div class="cfrm">
+        <div class="fg"><label id="dlfn"></label><input type="text" id="dfn"></div>
+        <div class="fg"><label id="dlfp"></label><input type="tel" id="dfp" placeholder="+212 6XX XXX XXX"></div>
+        <div class="fg"><label id="dlfd"></label><textarea id="dfd"></textarea></div>
+        <button class="fsend" id="dfsend" onclick="sendWA('detail')"></button>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="flogo" onclick="goHome()">DR<span> TECH</span></div><div class="fcopy" id="dfcopy"></div></footer>
+</div><!-- /page-detail -->
+
+<!-- ══════════ JS ══════════ -->
+<script>
+let lang='fr', curDom='froid', projTab='all', medFilter='all', mediaFiles=[];
+let baActive=null;
+const $=id=>document.getElementById(id);
+const tx=(id,v)=>{const e=$(id);if(e&&v!==undefined)e.textContent=v;};
+const ht=(id,v)=>{const e=$(id);if(e&&v!==undefined)e.innerHTML=v;};
+const lk=(id,v)=>{const e=$(id);if(e)e.href=v;};
+const ph=(id,v)=>{const e=$(id);if(e)e.placeholder=v;};
+const waL=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const waBase=()=>waL(T[lang].wag);
+
+/* ── PAGES ── */
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);}
+function goHome(){showPage('page-home');}
+function goDetail(dom){curDom=dom;renderDetail(dom);showPage('page-detail');}
+function scrollSec(id){const e=$(id);if(e)e.scrollIntoView({behavior:'smooth'});}
+function scrollDet(id){const e=$(id);if(e)e.scrollIntoView({behavior:'smooth'});}
+function goCt(){showPage('page-home');setTimeout(()=>scrollSec('contact'),80);}
+
+/* ── PROJECT CARD HTML ── */
+function projHTML(list,c){
+  return list.map((p,i)=>{
+    const cl=p[lang],hasBoth=p.imgB&&p.imgA,hasA=p.imgA&&!p.imgB;
+    let img;
+    if(hasBoth){
+      img=`<div class="ba" data-i="${i}" onmousedown="baStart(event,this)" ontouchstart="baStart(event,this)">
+        <div class="ba-a">${p.imgA?`<img src="${p.imgA}">`:`<span>${p.emoji}</span>`}</div>
+        <div class="ba-b" id="bab${i}">${p.imgB?`<img src="${p.imgB}">`:`<span>${p.emoji}</span>`}</div>
+        <div class="ba-la av">AVANT</div><div class="ba-la ap">APRÈS</div>
+        <div class="ba-line" id="bal${i}"></div><div class="ba-hdl" id="bah${i}">⇄</div>
+      </div>`;
+    }else if(hasA){
+      img=`<div class="pimg"><img src="${p.imgA}"></div>`;
+    }else{
+      img=`<div class="pimg">${p.emoji}</div>`;
+    }
+    const bar=p.status==='progress'?`<div class="pbar"><div class="pbar-lbl"><span>${c.pprog}</span><strong>${p.prog}%</strong></div><div class="pbar-tr"><div class="pbar-fi" style="width:${p.prog}%"></div></div></div>`:'';
+    return `<div class="pcard"><div style="position:relative">${img}<div class="pst ${p.status==='done'?'sd':'sp'}">${p.status==='done'?c.sdone:c.sprog}</div></div><div class="pbdy"><div class="pcli">${cl.cli}</div><div class="ptit">${cl.tit}</div><div class="pmeta"><span class="pmet">📐 ${p.size}</span><span class="pmet">📍 ${p.city}</span></div>${bar}</div></div>`;
+  }).join('');
+}
+
+/* ── BA SLIDER ── */
+function baStart(e,el){baActive=el;document.addEventListener('mousemove',baMove);document.addEventListener('touchmove',baMove,{passive:false});document.addEventListener('mouseup',baEnd);document.addEventListener('touchend',baEnd);}
+function baMove(e){
+  if(!baActive)return;e.preventDefault();
+  const r=baActive.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  const pct=Math.max(0,Math.min(100,(x/r.width)*100)),i=baActive.dataset.i;
+  const b=$(`bab${i}`),l=$(`bal${i}`),h=$(`bah${i}`);
+  if(b)b.style.clipPath=`inset(0 ${100-pct}% 0 0)`;
+  if(l)l.style.left=pct+'%';
+  if(h)h.style.left=pct+'%';
+}
+function baEnd(){baActive=null;document.removeEventListener('mousemove',baMove);document.removeEventListener('touchmove',baMove);document.removeEventListener('mouseup',baEnd);document.removeEventListener('touchend',baEnd);}
+
+/* ── PROJECTS ── */
+function renderProj(tab,containerId){
+  const c=T[lang];
+  const list=(tab==='all'?PROJECTS:PROJECTS.filter(p=>p.status===tab));
+  ht(containerId,list.length?projHTML(list,c):`<div style="grid-column:1/-1;text-align:center;color:var(--gray);padding:2rem;">—</div>`);
+}
+function renderTabs(){
+  const c=T[lang];
+  ht('ptabs',`<button class="ptab ${projTab==='all'?'active':''}" onclick="filtProj('all')">${c.tall}</button><button class="ptab ${projTab==='done'?'active':''}" onclick="filtProj('done')">${c.tdone}</button><button class="ptab ${projTab==='progress'?'active':''}" onclick="filtProj('progress')">${c.tprog}</button>`);
+}
+function filtProj(t){projTab=t;renderTabs();renderProj(t,'pgrid');}
+
+/* ── MEDIA ── */
+function addFiles(files){Array.from(files).forEach(f=>{mediaFiles.push({url:URL.createObjectURL(f),type:f.type.startsWith('video')?'video':'image',name:f.name});});renderMedia();}
+function dropFiles(e){e.preventDefault();$('uzone').classList.remove('drag');addFiles(e.dataTransfer.files);}
+function delMedia(i){mediaFiles.splice(i,1);renderMedia();}
+function swMed(f){medFilter=f;document.querySelectorAll('.mtab').forEach((b,i)=>b.classList.toggle('active',['all','image','video'][i]===f));renderMedia();}
+function renderMedia(){
+  const c=T[lang];
+  const fil=medFilter==='all'?mediaFiles:mediaFiles.filter(f=>f.type===medFilter);
+  const imgs=mediaFiles.filter(f=>f.type==='image').length,vids=mediaFiles.filter(f=>f.type==='video').length;
+  tx('mcnt',mediaFiles.length?c.mcnt.replace('{t}',mediaFiles.length).replace('{i}',imgs).replace('{v}',vids):'');
+  ht('mgal',fil.length?fil.map((f,fi)=>{
+    const ri=mediaFiles.indexOf(f);
+    return f.type==='video'
+      ?`<div class="mitem"><video src="${f.url}" muted playsinline onclick="this.paused?this.play():this.pause()"></video><div class="mtyp">▶ VIDEO</div><button class="mdel" onclick="delMedia(${ri})">✕</button></div>`
+      :`<div class="mitem"><img src="${f.url}" onclick="openLbox('${f.url}')"><div class="mtyp">📷</div><button class="mdel" onclick="delMedia(${ri})">✕</button></div>`;
+  }).join(''):`<div class="memp">${c.memp}</div>`);
+}
+function openLbox(url){const d=document.createElement('div');d.className='lbox';d.innerHTML=`<img src="${url}">`;d.onclick=()=>d.remove();document.body.appendChild(d);}
+
+/* ── DETAIL ── */
+function renderDetail(dom){
+  const c=T[lang],d=c.det[dom];
+  tx('dbc',d.lbl);tx('dico',c.doms.find(x=>x.k===dom)?.ico||'');
+  tx('dh1a',d.h1a);tx('dh1b',d.h1b);tx('ddesc',d.dc);
+  lk('db2',waBase());tx('db2t',d.btns[1]);tx('db1',d.btns[0]);
+  ht('dstats',d.sts.map(s=>`<div class="dst"><div class="dstn">${s.n}</div><div class="dstl">${s.l}</div></div>`).join(''));
+  tx('dslbl',d.slbl);tx('dstit',d.stit);tx('dssp',d.ssp);
+  ht('dsrvs',d.srvs.map(s=>`<div class="sc"><div class="sci">${s.i}</div><div class="scn">${s.n}</div><p class="scd">${s.d}</p></div>`).join(''));
+  tx('dglbl',d.glbl);tx('dgtit',d.gtit);tx('dgsp',d.gsp);
+  const imgs=GAL[dom]||[];
+  const emojis={froid:'🧊',clim:'🌬️',air:'💨'};
+  ht('dgal',imgs.map((u,i)=>u?`<div class="gi"><img src="${u}"><div class="govl"><span class="gzm">🔍</span></div></div>`:`<div class="gi">${emojis[dom]}<div class="govl"><span class="gzm">📷</span></div></div>`).join(''));
+  document.querySelectorAll('#dgal .gi').forEach(g=>g.onclick=function(){const img=this.querySelector('img');if(img)openLbox(img.src);});
+  tx('dprlbl',c.plbl);tx('dprtit',c.ptit);tx('dprsp',c.psp);
+  const dp=PROJECTS.filter(p=>p.domain===dom);
+  ht('dproj',dp.length?projHTML(dp,c):`<div style="grid-column:1/-1;text-align:center;color:var(--gray);padding:2rem;">—</div>`);
+  tx('dcbt',d.cbnt.t);tx('dcbp',d.cbnt.p);tx('dcbb',d.cbnt.btn);
+  tx('dctlbl',d.ctlbl);tx('dcttit',d.cttit);tx('dctsp',d.ctsp);tx('dctp',d.ctp);
+  const cl=c.cilbls;tx('dcil1',cl[0]);tx('dcil2',cl[1]);tx('dcil3',cl[2]);
+  tx('dciloc',c.ciloc);tx('dcihrs',c.cihrs);
+  tx('dwabtnl',c.wabt);lk('dwafull',waBase());
+  tx('dlfn',c.fn);ph('dfn',c.fnp);tx('dlfp',c.fp);
+  tx('dlfd',c.fd);ph('dfd',c.fdp);tx('dfsend',c.fsnd);
+  tx('dfcopy',c.foot);
+}
+
+/* ── NAV ── */
+function renderNav(){
+  const c=T[lang];
+  const links=[
+    {t:c.nav[0],fn:()=>goHome()},
+    {t:c.nav[1],fn:()=>goDetail('froid')},
+    {t:c.nav[2],fn:()=>goDetail('clim')},
+    {t:c.nav[3],fn:()=>goDetail('air')},
+    {t:c.nav[4],fn:()=>{goHome();setTimeout(()=>scrollSec('projects'),80);}},
+    {t:c.nav[5],fn:()=>goCt()},
+  ];
+  ht('navlinks',links.map(l=>`<li><a onclick="this.getRootNode().host||null">${l.t}</a></li>`).join(''));
+  document.querySelectorAll('#navlinks a').forEach((a,i)=>a.onclick=()=>{links[i].fn();closeMob();});
+  ht('mobmenu',links.map(l=>`<a>${l.t}</a>`).join(''));
+  document.querySelectorAll('#mobmenu a').forEach((a,i)=>a.onclick=()=>{links[i].fn();closeMob();});
+  tx('navcta',c.ncta);
+}
+function togMob(){$('mobmenu').classList.toggle('open');}
+function closeMob(){$('mobmenu').classList.remove('open');}
+
+/* ── SEND WA ── */
+function sendWA(src){
+  const c=T[lang];
+  const n=src==='home'?$('cfn').value:$('dfn').value;
+  const p=src==='home'?$('cfp').value:$('dfp').value;
+  const t=src==='home'?($('cft')?$('cft').value:'—'):'—';
+  const d=src==='home'?$('cfd').value:$('dfd').value;
+  const msg=`${c.wag}\n\n👤 ${c.wan} ${n||'—'}\n📞 ${c.wap} ${p||'—'}\n🧊 ${c.wat} ${t}\n📝 ${c.wad} ${d||'—'}`;
+  window.open(waL(msg),'_blank');
+}
+
+/* ── SET LANG ── */
+function setLang(l){
+  lang=l;
+  const c=T[l];
+  document.documentElement.lang=l;
+  document.body.className=c.dir==='rtl'?'rtl':'ltr';
+  document.title=c.pg;
+  document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('active',b.textContent===l.toUpperCase()));
+  const wb=waBase();
+  renderNav();
+  // Hero
+  tx('hbadge',c.badge);tx('hh1',c.h1[0]);tx('hh2',c.h1[1]);tx('hh3',c.h1[2]);
+  tx('hsub',c.hsub);tx('hb1',c.hbtns[0]);tx('hb2t',c.hbtns[1]);lk('hb2',wb);
+  tx('hm1',c.hmet[0]);tx('hm2',c.hmet[1]);tx('hm3',c.hmet[2]);
+  ht('htgs',c.htags.map(t=>`<span class="htag">${t}</span>`).join(''));
+  // Domains
+  tx('dlbl',c.dlbl);tx('dtit',c.dtit);tx('dsp',c.dsp);
+  ht('domgrid',c.doms.map(d=>`
+    <div class="dcard d-${d.k}" onclick="goDetail('${d.k}')">
+      <div class="dtop"><div class="dtop-bg"></div><div class="dicon">${d.ico}</div></div>
+      <div class="dbody">
+        <div class="dname">${d.nm}</div>
+        <p class="ddesc">${d.dc}</p>
+        <div class="dtags">${d.tags.map(t=>`<span class="dtag">${t}</span>`).join('')}</div>
+        <div class="dlink"><span>${d.lk}</span><span class="darr">→</span></div>
+      </div>
+    </div>`).join(''));
+  // Projects
+  tx('plbl',c.plbl);tx('ptit',c.ptit);tx('psp',c.psp);
+  renderTabs();renderProj(projTab,'pgrid');
+  // Why
+  tx('wlbl',c.wlbl);tx('wtit',c.wtit);tx('wsp',c.wsp);
+  ht('wgrid',c.why.map(w=>`<div class="wcard"><div class="wi">${w.i}</div><div class="wt">${w.t}</div><p class="wd">${w.d}</p></div>`).join(''));
+  // Video
+  tx('vlbl',c.vlbl);tx('vtit',c.vtit);tx('vsp',c.vsp);tx('vsub',c.vsub);
+  ht('vpts',c.vpts.map(p=>`<li><span class="vck">✓</span>${p}</li>`).join(''));
+  const vb=$('vbox');
+  if(VIDEOS.youtube){vb.innerHTML=`<iframe src="${VIDEOS.youtube}" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe>`;}
+  else{vb.innerHTML=`<div class="vph"><div class="vplay">▶</div><div class="vsoon">${c.vsoon}</div></div>`;}
+  ht('vinstr',`<strong>✏️</strong> ${c.vinstr}`);
+  // Media
+  tx('mlbl',c.mlbl);tx('mtit',c.mtit);tx('msp',c.msp);tx('msub',c.msub);
+  tx('mt0',c.mall);tx('mt1',c.mimg);tx('mt2',c.mvid);
+  tx('utit',c.utit);tx('usub',c.usub);tx('ubtn',c.ubtn);tx('mnote',c.mnote);
+  renderMedia();
+  // About
+  tx('ablbl',c.ablbl);tx('abtit',c.abtit);tx('absp',c.absp);
+  tx('abp1',c.abp1);tx('abp2',c.abp2);
+  c.abn.forEach((n,i)=>tx(`an${i+1}`,n));
+  tx('proctit',c.proctit);
+  ht('stps',c.stps.map((s,i)=>`<div class="stp"><div class="sn">${i+1}</div><div class="sb"><div class="st">${s.t}</div><p class="sd2">${s.d}</p></div></div>`).join(''));
+  tx('abcta',c.abcta);
+  // Testimonials
+  tx('tlbl',c.tlbl);tx('ttit',c.ttit);tx('tsp',c.tsp);
+  ht('ttrack',(TESTI[l]||TESTI.fr).map(t=>`<div class="tcard"><div class="tst">${t.st}</div><p class="ttx">"${t.tx}"</p><div class="tau"><div class="tav">👤</div><div><div class="tnm">${t.nm}</div><div class="trl">${t.rl}</div></div></div></div>`).join(''));
+  // Contact
+  tx('ctlbl',c.ctlbl);tx('cttit',c.cttit);tx('ctsp',c.ctsp);tx('ctp',c.ctp);
+  c.cilbls.forEach((lb,i)=>tx(`cil${i+1}`,lb));
+  tx('ciloc',c.ciloc);tx('cihrs',c.cihrs);
+  tx('wabtnl',c.wabt);lk('wafull',wb);
+  tx('lfn',c.fn);ph('cfn',c.fnp);tx('lfp',c.fp);tx('lft',c.ft);
+  $('cft').innerHTML=`<option value=""></option>`+c.fopts.map(o=>`<option>${o}</option>`).join('');
+  tx('lfd',c.fd);ph('cfd',c.fdp);tx('cfsend',c.fsnd);
+  tx('fcopy',c.foot);
+  // Re-render detail if visible
+  if($('page-detail').classList.contains('active')) renderDetail(curDom);
+}
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('v'),i*55);obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── INIT ── */
+setLang('fr');
+</script>
+</body>
+</html>
